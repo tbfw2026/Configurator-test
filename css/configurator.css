@@ -45,13 +45,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #af27
 #app:has(.w-solid)~.fw-menubtn:hover{color:#af272f}
 
 /* 2. Text, links and buttons
-   The look: regular weights, sentence case, soft corners, pale fills instead of outlines, nothing dark over photos.
+   The look: bold page titles, regular weights for everything else, sentence case, soft corners, pale fills instead of outlines, nothing dark over photos.
    Navy #202a44 for titles, #5f6470 for supporting text, #f6f6f4 for fills, gold for the one main button on a page. */
 .w-root{font-family:Montserrat,Arial,Helvetica,sans-serif;color:#5f6470;background:#ffffff}
 .w-root *,.w-root *::before,.w-root *::after{box-sizing:border-box}
 .w-root select:focus-visible{outline:2px solid #af272f;outline-offset:2px}
 .w-root strong,.w-root b{font-weight:500;color:#202a44}
 .w-h{margin:0;font-family:Saira,"Arial Narrow",Arial,sans-serif;font-weight:300;line-height:1.12;letter-spacing:-.01em;color:#202a44;text-wrap:balance}
+h1.w-h{font-weight:700;letter-spacing:-.015em}
 .w-eyebrow{margin:0;font-size:14px;line-height:20px;color:#5f6470}
 .w-lead{margin:0;font-size:17px;line-height:1.6;text-wrap:pretty}
 .w-meta{margin:0;font-size:13px;line-height:1.6}
