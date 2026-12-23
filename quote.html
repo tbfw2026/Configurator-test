@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Request a quote | Fading West</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;700;800&amp;family=Montserrat:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fw-site.css">
+<link rel="stylesheet" href="css/configurator.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div id="top" class="w-root">
+<div class="q-bar"><a class="w-link" href="{{ editHref }}">Back to your design</a><a class="c-logo" href="index.html" aria-label="Fading West, design your home"><img src="assets/ec9ca1004370ee4f99967ed9f83e960c.svg" alt="Fading West"></a><button type="button" class="w-link" onClick="{{ save }}">{{ saveLabel }}</button></div>
+<main class="q-body">
+<section class="q-sum" aria-label="Your design">
+<div class="w-pic"><img src="{{ photo.src }}" alt="{{ photo.alt }}" style="object-position: {{ photo.pos }}"><div class="w-cap"><span>{{ collection }}</span><h1 class="w-h">Your {{ name }}</h1></div></div>
+<dl class="q-rows">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div><dt>{{ r.label }}</dt><dd>{{ r.value }}<a href="{{ r.edit }}" aria-label="{{ r.editLabel }}">Edit</a></dd></div></sc-for>
+<div><dt>Totals</dt><dd>{{ totals }}</dd></div>
+<div class="q-cost"><dt>Estimated build cost*</dt><dd class="w-h">{{ range }}</dd></div>
+</dl>
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.55">{{ pending }}</p></sc-if>
+<p class="w-meta">*Hard costs. Varies by lot conditions and selections.</p>
+</section>
+<section class="q-ask" aria-labelledby="quote-h">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 id="quote-h" class="w-h" style="font-size: clamp(28px, 2.5vw, 36px)">Request a quote</h2><p style="margin: 0; font-size: 15px; line-height: 1.6">Send this design to our team and we will follow up with next steps.</p></div>
+<p class="q-note"><strong>Test version.</strong> Nothing you type here is sent or saved.</p>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}"><form class="q-form" onSubmit="{{ send }}">
+<div class="q-two"><label class="q-f">First name<input type="text" autocomplete="given-name" required></label><label class="q-f">Last name<input type="text" autocomplete="family-name" required></label></div>
+<label class="q-f">Email<input type="email" autocomplete="email" required></label>
+<label class="q-f">Phone (optional)<input type="tel" autocomplete="tel"></label>
+<label class="q-f">Where will you build? (city or ZIP)<input type="text"></label>
+<label class="q-f">Do you have a lot?<select><option>Yes, I own a lot</option><option>I am looking for one</option><option>Not yet</option></select></label>
+<label class="q-f">I am a<select><option>Homeowner</option><option>Developer</option><option>Builder or dealer</option><option>Municipality or nonprofit</option></select></label>
+<label class="q-f">How many homes?<select><option>1</option><option>2 to 10</option><option>11 to 50</option><option>More than 50</option></select></label>
+<button type="submit" class="w-btn" style="min-height: 56px">Send my design</button>
+</form></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><h3 class="w-h" style="font-size: 24px">That is the last step</h3><p style="margin: 0; font-size: 15px; line-height: 1.6">On the live site, your {{ name }} design would now be with our sales team. In this test version nothing was sent.</p><button type="button" class="w-link" onClick="{{ again }}">Back to the form</button></div></sc-if>
+<div class="q-more"><button type="button" class="w-btn w-btn--ghost" onClick="{{ print }}">Print or save as PDF</button><a class="w-btn w-btn--ghost" href="https://tbfw2026.github.io/FadingWest/contact-sales.html">Talk to our team</a></div>
+</section>
+</main>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/catalog.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { design: FW.fromQuery(location.search) || FW.recall() || FW.blank(FW.find('Antero')), sent: false, saved: '' };
+  }
+  save() {
+    const link = new URL('design.html' + FW.toQuery(this.state.design), location.href).href;
+    const done = (t) => { this.setState({ saved: t }); setTimeout(() => this.setState({ saved: '' }), 4000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => done('Link copied'), () => done('Copy the page address to save'));
+    else done('Copy the page address to save');
+  }
+  renderVals() {
+    const { design: d, sent, saved } = this.state, w = FW.work(d), m = w.model;
+    const link = 'design.html' + FW.toQuery(d);
+    const row = (label, value, step) => ({ label, value, edit: link + '&step=' + step, editLabel: 'Edit ' + label.toLowerCase() });
+    const rows = [row('Floor plan', m.name + ', ' + (m.stories === 2 ? 'two story' : 'single story'), 'plan')];
+    if (w.size.label) rows.push(row(m.collection === 'Redwood' ? 'Layout' : 'Size', w.size.label + (w.size.label.includes('sq ft') ? '' : ', ' + FW.num(w.size.sqft) + ' sq ft'), 'size'));
+    if (w.layout.label) rows.push(row('Layout', w.layout.label, 'size'));
+    rows.push(row('Exterior', m.looks[d.look].label, 'ext'), row('Brick facade', d.brick ? 'Yes' : 'No', 'ext'));
+    rows.push(row('Interior', d.series + ': ' + w.cabinet.label + ', ' + w.counter.label + (d.island ? ', kitchen island' : ''), 'int'));
+    const added = w.bolts.map((b) => b.label + ' bolt-on, ' + FW.boltSqft(b, w.size) + ' sq ft').concat(d.garage ? ['Panelized garage'] : [], d.vault ? ['Vaulted ceiling'] : [], m.collection === 'Aspen' ? ['2-car garage, included'] : []);
+    rows.push(row('Added space', added.length ? added.join('; ') : 'None', 'add'));
+    return {
+      name: m.name, collection: m.collection + ' Collection', photo: { src: FW.img(w.look.photo), alt: w.look.alt, pos: w.look.pos }, rows,
+      totals: w.beds + ' bed, ' + w.baths + ' bath, ' + FW.num(w.sqft) + ' sq ft', range: w.range,
+      pending: w.pending.length ? 'Not in the total yet: ' + w.pending.join(', ') + '.' : '',
+      editHref: link, asking: !sent, sent, send: (e) => { e.preventDefault(); this.setState({ sent: true }); }, again: () => this.setState({ sent: false }),
+      save: () => this.save(), saveLabel: saved || 'Copy design link', print: () => window.print()
+    };
+  }
+}
+DCLite.mount(Component, document.getElementById('page'), document.getElementById('app'));
+</script>
+</body>
+</html>
