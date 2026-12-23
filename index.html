@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Design your home | Fading West</title>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@700;800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fw-site.css?v=3d5431e3">
-<link rel="stylesheet" href="css/configurator.css?v=87eca806">
+<link rel="stylesheet" href="css/configurator.css?v=9af3e224">
 </head>
 <body>
 <div id="app"></div>
@@ -35,13 +35,13 @@
 </header>
 </div>
 <main class="w-main">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px"><p class="w-eyebrow">Home Collections</p><h1 class="w-h" style="font-size: clamp(38px, 4.6vw, 64px)">Design your home</h1><p class="w-lead" style="max-width: 540px; text-wrap: balance">Pick a collection and a floor plan, then choose the size, exterior, finishes and added space.</p></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px"><p class="w-eyebrow">Home Collections</p><h1 class="w-h" style="font-size: clamp(36px, 4.4vw, 60px)">Design your home</h1><p class="w-lead" style="max-width: 540px; text-wrap: balance">Pick a collection and a floor plan, then choose the size, exterior, finishes and added space.</p></div>
 <div class="n-cols" role="group" aria-label="Collections">
 <sc-for list="{{ cols }}" as="c" hint-placeholder-count="3"><button type="button" class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><img src="{{ c.photo }}" alt="" style="object-position: {{ c.pos }}"><span><strong>{{ c.name }}</strong>{{ c.detail }}</span></button></sc-for>
 </div>
 <div class="n-panel">
 <div class="n-top">
-<div style="display: flex; flex-direction: column; gap: 10px"><p class="w-eyebrow">{{ tag }}</p><h2 class="w-h" style="font-size: clamp(27px, 2.6vw, 36px)">{{ title }}</h2></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><p class="w-eyebrow">{{ tag }}</p><h2 class="w-h" style="font-size: clamp(25px, 2.3vw, 32px)">{{ title }}</h2></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="w-btn w-btn--ghost" href="{{ pageHref }}">Collection overview</a><a class="w-btn w-btn--gold" href="{{ designHref }}">Design yours</a></div>
 </div>
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2"><h3>{{ g.title }}</h3>

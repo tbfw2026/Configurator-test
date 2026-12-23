@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Request a quote | Fading West</title>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@700;800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fw-site.css?v=3d5431e3">
-<link rel="stylesheet" href="css/configurator.css?v=87eca806">
+<link rel="stylesheet" href="css/configurator.css?v=9af3e224">
 </head>
 <body>
 <div id="app"></div>
@@ -26,7 +26,7 @@
 <p class="w-meta">*Hard costs. Varies by lot conditions and selections.</p>
 </section>
 <section class="q-ask" aria-labelledby="quote-h">
-<div style="display: flex; flex-direction: column; gap: 8px"><h2 id="quote-h" class="w-h" style="font-size: clamp(28px, 2.4vw, 34px)">Request a quote</h2><p style="margin: 0; font-size: 15px; line-height: 1.6">Send this design to our team and we will follow up with next steps.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 id="quote-h" class="w-h" style="font-size: clamp(24px, 2vw, 28px)">Request a quote</h2><p style="margin: 0; font-size: 15px; line-height: 1.6">Send this design to our team and we will follow up with next steps.</p></div>
 <p class="q-note"><strong>Test version.</strong> Nothing you type here is sent or saved.</p>
 <sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}"><form class="q-form" onSubmit="{{ send }}">
 <div class="q-two"><label class="q-f">First name<input type="text" autocomplete="given-name" required></label><label class="q-f">Last name<input type="text" autocomplete="family-name" required></label></div>
@@ -38,7 +38,7 @@
 <label class="q-f">How many homes?<select><option>1</option><option>2 to 10</option><option>11 to 50</option><option>More than 50</option></select></label>
 <button type="submit" class="w-btn w-btn--gold" style="min-height: 52px">Send my design</button>
 </form></sc-if>
-<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><h3 class="w-h" style="font-size: 27px">That is the last step</h3><p style="margin: 0; font-size: 15px; line-height: 1.6">On the live site, your {{ name }} design would now be with our sales team. In this test version nothing was sent.</p><button type="button" class="w-link" onClick="{{ again }}">Back to the form</button></div></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><h3 class="w-h" style="font-size: 24px">That is the last step</h3><p style="margin: 0; font-size: 15px; line-height: 1.6">On the live site, your {{ name }} design would now be with our sales team. In this test version nothing was sent.</p><button type="button" class="w-link" onClick="{{ again }}">Back to the form</button></div></sc-if>
 <div class="q-more"><button type="button" class="w-btn" onClick="{{ print }}">Print or save as PDF</button><a class="w-btn w-btn--ghost" href="https://tbfw2026.github.io/FadingWest/contact-sales.html">Talk to our team</a></div>
 </section>
 </main>

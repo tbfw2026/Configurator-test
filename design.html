@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Design your home | Fading West configurator</title>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@700;800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fw-site.css?v=3d5431e3">
-<link rel="stylesheet" href="css/configurator.css?v=87eca806">
+<link rel="stylesheet" href="css/configurator.css?v=9af3e224">
 </head>
 <body>
 <div id="app"></div>
@@ -27,7 +27,7 @@
 <sc-if value="{{ isPhoto }}" hint-placeholder-val="{{ true }}"><img src="{{ photo.src }}" alt="{{ photo.alt }}" class="c-photo" style="object-position: {{ photo.pos }}"></sc-if>
 <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}"><button type="button" class="c-big" aria-pressed="{{ big }}" onClick="{{ toggleBig }}">{{ bigLabel }}</button><div class="c-planarea"><div class="c-planbox"><div class="c-plan" style="width: {{ plan.width }}; aspect-ratio: {{ plan.ratio }}"><sc-for list="{{ plan.images }}" as="d" hint-placeholder-count="1"><img src="{{ d.src }}" alt="{{ d.alt }}" style="{{ d.style }}"></sc-for><sc-for list="{{ plan.labels }}" as="d" hint-placeholder-count="0"><p style="{{ d.style }}">{{ d.text }}</p></sc-for><sc-for list="{{ plan.boxes }}" as="d" hint-placeholder-count="0"><div class="c-bolt" style="{{ d.style }}"><strong>{{ d.name }}</strong><span>{{ d.detail }}</span></div></sc-for></div></div></div></sc-if>
 <sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}"><div class="c-room"><svg viewBox="0 0 800 500" role="img" aria-label="Line drawing of a kitchen that takes on the chosen cabinet and countertop colors" preserveAspectRatio="xMidYMax meet">
-<rect width="800" height="400" fill="#f8f8f6"></rect><rect y="400" width="800" height="100" fill="#efe7db"></rect><path d="M0 430h800M0 462h800M130 400v30M330 430v32M560 400v30M700 430v32M210 462v38M470 462v38" stroke="#dccfbb" stroke-width="1.2"></path>
+<rect width="800" height="400" fill="#f4f4f3"></rect><rect y="400" width="800" height="100" fill="#efe7db"></rect><path d="M0 430h800M0 462h800M130 400v30M330 430v32M560 400v30M700 430v32M210 462v38M470 462v38" stroke="#dccfbb" stroke-width="1.2"></path>
 <g fill="{{ cabColor }}" stroke="#a9aaa8" stroke-width="1.2"><rect x="60" y="50" width="80" height="140"></rect><rect x="140" y="50" width="80" height="140"></rect><rect x="420" y="50" width="80" height="80"></rect><rect x="500" y="50" width="80" height="140"></rect><rect x="580" y="50" width="80" height="140"></rect><rect x="660" y="50" width="100" height="70"></rect>
 <rect x="60" y="272" width="80" height="128"></rect><rect x="140" y="272" width="80" height="128"></rect><rect x="220" y="272" width="100" height="128"></rect><rect x="320" y="272" width="80" height="128"></rect><rect x="520" y="272" width="70" height="128"></rect><rect x="590" y="272" width="70" height="128"></rect></g>
 <g fill="none" stroke="#a9aaa8" stroke-opacity=".45" stroke-width="1.2"><path d="M72 62h56v116H72zM152 62h56v116h-56zM512 62h56v116h-56zM592 62h56v116h-56zM432 62h56v56h-56zM672 62h76v46h-76zM72 310h56v78H72zM152 310h56v78h-56zM232 310h76v78h-76zM332 310h56v78h-56zM532 310h46v78h-46zM602 310h46v78h-46zM60 300h340M520 300h140"></path></g>
