@@ -124,7 +124,7 @@ class Configure extends DCLogic {
     // Added space
     const bolts = FW.bolts.map((b) => {
       const on = d.add.includes(b.key), sqft = FW.boltSqft(b, w.size);
-      return { label: b.label, detail: b.detail + '. ' + sqft + ' sq ft', off: false, cls: cls('c-opt', on), box: cls('c-box', on), on: yn(on), ...priced(b.key), pick: () => this.change({ add: FW.bolts.map((x) => x.key).filter((k) => (k === b.key ? !on : d.add.includes(k))) }, 'plan') };
+      return { label: b.label, detail: b.detail + '. ' + sqft + '\u00a0sq\u00a0ft', off: false, cls: cls('c-opt', on), box: cls('c-box', on), on: yn(on), ...priced(b.key), pick: () => this.change({ add: FW.bolts.map((x) => x.key).filter((k) => (k === b.key ? !on : d.add.includes(k))) }, 'plan') };
     });
     const extra = (key, label, detail) => ({ label, detail, off: false, cls: cls('c-opt', d[key]), box: cls('c-box', d[key]), on: yn(d[key]), ...priced(key), pick: () => this.change({ [key]: !d[key] }, 'plan') });
     const extras = [];
@@ -161,7 +161,7 @@ class Configure extends DCLogic {
       lines: w.lines.map((l) => ({ label: l.label, value: l.value, cls: l.soon ? 'is-soon' : '' })),
       range: w.range, from: 'From ' + FW.usd(w.low), pending: n ? 'Not in the total yet: ' + w.pending.join(', ') + '.' : '',
       views: [['ext', 'Exterior'], ['plan', 'Floor plan'], ['int', 'Interior']].map(([k, label]) => ({ label, cls: cls('c-view', view === k), on: yn(view === k), pick: () => this.setState({ view: k }) })),
-      stageCls: 'c-stage' + (photo ? ' is-photo' : '') + (big ? ' is-big' : ''), isPhoto: photo, isPlan: view === 'plan', isRoom: view === 'int',
+      stageCls: 'c-stage' + (big ? ' is-big' : ''), isPhoto: photo, isPlan: view === 'plan', isRoom: view === 'int',
       photo: { src: FW.img(w.look.photo), alt: w.look.alt, pos: w.look.pos }, plan: this.plan(m, w.drawings, adds, big && window.innerWidth < window.innerHeight), tag,
       big: yn(big), bigLabel: big ? 'Close' : 'Enlarge', toggleBig: () => this.setState({ big: !big }),
       typeLine: (m.stories === 2 ? 'Two-story home' : 'Single-story home') + (photo ? ', ' + w.look.label.charAt(0).toLowerCase() + w.look.label.slice(1) : ''),

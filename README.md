@@ -37,12 +37,16 @@ The address of `design.html` always holds the current design, so a copied link r
 - `design.html?home=eagle` opens a home
 - `design.html?home=eagle&step=add` opens a home at a step: `plan`, `size`, `ext`, `int`, `add` or `est`
 
+## The look
+
+Light on purpose, after samara.com: regular weights, sentence case, soft corners, pale fills instead of outlines, and nothing dark over photos. Navy, gold, Saira and Montserrat stay. The rules are at the top of section 2 in `css/configurator.css`. The three collection page copies keep the main site's look.
+
 ## Folders
 
 - `js/configure.js`: the configurator. `js/site-page.js`: the header menus.
 - `css/configurator.css`: styles for the new pages.
 - `js/dc-lite.js`, `js/fw-menu.js`, `css/fw-site.css`: unchanged copies from the main site.
-- `assets/`: photos and drawings from the main site, plus eight finish samples (`finish-*.jpg`).
+- `assets/`: photos and drawings from the main site, plus eight finish samples (`finish-*.jpg`) and a navy logo.
 
 ## Run it locally
 

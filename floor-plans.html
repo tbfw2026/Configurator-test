@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Find your floor plan | Fading West</title>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;700;800&amp;family=Montserrat:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fw-site.css">
 <link rel="stylesheet" href="css/configurator.css">
 </head>
@@ -35,7 +35,7 @@
 </header>
 </div>
 <main class="w-main">
-<div style="display: flex; flex-direction: column; gap: 12px"><h1 class="w-h" style="font-size: clamp(32px, 3.9vw, 52px)">Find your floor plan</h1><p class="w-lead" style="max-width: 640px">21 floor plans in three collections, from 608 to 3,008 square feet. Explore any home, or open it and make it yours.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><h1 class="w-h" style="font-size: clamp(34px, 3.6vw, 50px)">Find your floor plan</h1><p class="w-lead" style="max-width: 640px">21 floor plans in three collections, from 608 to 3,008 square feet. Explore any home, or open it and make it yours.</p></div>
 <div class="k-tabs" role="group" aria-label="Collection"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
 <div class="k-wrap">
 <form class="{{ formCls }}" aria-label="Filters" onSubmit="{{ stop }}">
@@ -46,7 +46,7 @@
 <sc-for list="{{ cards }}" as="m" hint-placeholder-count="9"><article class="k-card">
 <div class="w-pic"><img src="{{ m.thumb }}" alt=""><h2 class="w-cap"><span>{{ m.collection }}</span><strong>{{ m.name }}</strong></h2></div>
 <div class="k-txt"><p>{{ m.rooms }}<br>{{ m.sqft }}</p><p>From <strong>{{ m.from }}</strong></p>
-<div class="k-act"><a class="w-btn w-btn--ghost" href="{{ m.page }}" aria-label="{{ m.exploreLabel }}">Explore</a><a class="w-btn" href="{{ m.design }}" aria-label="{{ m.designLabel }}">Design</a></div>
+<div class="k-act"><a class="w-btn" href="{{ m.design }}" aria-label="{{ m.designLabel }}">Design</a><a class="w-btn w-btn--ghost" href="{{ m.page }}" aria-label="{{ m.exploreLabel }}">Explore</a></div>
 <label class="k-cmp"><input type="checkbox" checked="{{ m.on }}" disabled="{{ m.full }}" onChange="{{ m.flip }}"><span>{{ m.compareLabel }}</span></label></div>
 </article></sc-for>
 <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p class="w-lead" style="grid-column: 1 / -1; padding: 48px 0">No floor plan matches every filter. Clear one to see more.</p></sc-if>
