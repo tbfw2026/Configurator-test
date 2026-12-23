@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design your home | Fading West configurator</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;700;800&amp;family=Montserrat:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fw-site.css">
+<link rel="stylesheet" href="css/configurator.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div id="top" class="w-root">
+<div class="c-root">
+<header class="c-bar">
+<div><a class="c-back" href="{{ pageHref }}" aria-label="{{ backLabel }}"><svg width="10" height="16" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1L1 7l6 6"></path></svg></a>
+<a class="c-logo" href="{{ pageHref }}" aria-label="{{ backLabel }}"><img src="assets/ec9ca1004370ee4f99967ed9f83e960c.svg" alt="Fading West"></a>
+<p class="c-title">{{ barTitle }}</p>
+<nav aria-label="Collections" class="c-cols"><sc-for list="{{ collections }}" as="c" hint-placeholder-count="3"><a href="{{ c.href }}" aria-current="{{ c.current }}">{{ c.name }}</a></sc-for></nav></div>
+<div><button type="button" class="w-link" onClick="{{ save }}">{{ saveLabel }}</button><a class="w-btn w-btn--gold" href="{{ quoteHref }}">Get a quote</a></div>
+</header>
+<div class="c-body">
+<section class="{{ stageCls }}" aria-label="Your home">
+<div class="c-views" role="group" aria-label="View"><sc-for list="{{ views }}" as="v" hint-placeholder-count="3"><button type="button" class="{{ v.cls }}" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}">{{ v.label }}</button></sc-for></div>
+<sc-if value="{{ isPhoto }}" hint-placeholder-val="{{ true }}"><img src="{{ photo.src }}" alt="{{ photo.alt }}" class="c-photo" style="object-position: {{ photo.pos }}"></sc-if>
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}"><button type="button" class="c-big" aria-pressed="{{ big }}" onClick="{{ toggleBig }}">{{ bigLabel }}</button><div class="c-planarea"><div class="c-plan" style="width: {{ plan.width }}; aspect-ratio: {{ plan.ratio }}"><sc-for list="{{ plan.images }}" as="d" hint-placeholder-count="1"><img src="{{ d.src }}" alt="{{ d.alt }}" style="{{ d.style }}"></sc-for><sc-for list="{{ plan.labels }}" as="d" hint-placeholder-count="0"><p style="{{ d.style }}">{{ d.text }}</p></sc-for><sc-for list="{{ plan.boxes }}" as="d" hint-placeholder-count="0"><div class="c-bolt" style="{{ d.style }}"><strong>{{ d.name }}</strong><span>{{ d.detail }}</span></div></sc-for></div></div></sc-if>
+<sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}"><div class="c-room"><svg viewBox="0 0 800 500" role="img" aria-label="Line drawing of a kitchen that takes on the chosen cabinet and countertop colors" preserveAspectRatio="xMidYMax meet">
+<rect width="800" height="400" fill="#ececea"></rect><rect y="400" width="800" height="100" fill="#cbb79c"></rect><path d="M0 430h800M0 462h800M130 400v30M330 430v32M560 400v30M700 430v32M210 462v38M470 462v38" stroke="#b39d80" stroke-width="2"></path>
+<g fill="{{ cabColor }}" stroke="#414140" stroke-width="2"><rect x="60" y="50" width="80" height="140"></rect><rect x="140" y="50" width="80" height="140"></rect><rect x="420" y="50" width="80" height="80"></rect><rect x="500" y="50" width="80" height="140"></rect><rect x="580" y="50" width="80" height="140"></rect><rect x="660" y="50" width="100" height="70"></rect>
+<rect x="60" y="272" width="80" height="128"></rect><rect x="140" y="272" width="80" height="128"></rect><rect x="220" y="272" width="100" height="128"></rect><rect x="320" y="272" width="80" height="128"></rect><rect x="520" y="272" width="70" height="128"></rect><rect x="590" y="272" width="70" height="128"></rect></g>
+<g fill="none" stroke="#414140" stroke-opacity=".45" stroke-width="2"><path d="M72 62h56v116H72zM152 62h56v116h-56zM512 62h56v116h-56zM592 62h56v116h-56zM432 62h56v56h-56zM672 62h76v46h-76zM72 310h56v78H72zM152 310h56v78h-56zM232 310h76v78h-76zM332 310h56v78h-56zM532 310h46v78h-46zM602 310h46v78h-46zM60 300h340M520 300h140"></path></g>
+<rect x="240" y="60" width="160" height="126" fill="#dfe8ee" stroke="#414140" stroke-width="2"></rect><path d="M320 60v126M240 123h160" stroke="#414140" stroke-width="2"></path>
+<rect x="400" y="262" width="120" height="138" fill="#bcbfc7" stroke="#414140" stroke-width="2"></rect><rect x="414" y="304" width="92" height="66" fill="#414140"></rect><path d="M414 288h92" stroke="#414140" stroke-width="4"></path><rect x="420" y="130" width="80" height="36" fill="#636a7c" stroke="#414140" stroke-width="2"></rect>
+<rect x="660" y="120" width="100" height="280" fill="#d9d9d6" stroke="#414140" stroke-width="2"></rect><path d="M660 220h100M674 140v60M674 240v90" stroke="#414140" stroke-width="3"></path>
+<rect x="54" y="258" width="352" height="16" fill="{{ topColor }}" stroke="#414140" stroke-width="2"></rect><rect x="514" y="258" width="152" height="16" fill="{{ topColor }}" stroke="#414140" stroke-width="2"></rect><path d="M320 258v-34q0-14 14-14t14 14" fill="none" stroke="#202a44" stroke-width="4"></path>
+<g style="opacity: {{ islandOpacity }}"><rect x="210" y="360" width="330" height="112" fill="{{ cabColor }}" stroke="#414140" stroke-width="2"></rect><path d="M226 384h90v74h-90zM330 384h90v74h-90zM434 384h90v74h-90z" fill="none" stroke="#414140" stroke-opacity=".45" stroke-width="2"></path><rect x="194" y="340" width="362" height="22" fill="{{ topColor }}" stroke="#414140" stroke-width="2"></rect></g>
+</svg></div></sc-if>
+<div class="c-figs">
+<div class="c-name"><p class="w-h">{{ name }}</p><p class="c-type">{{ typeLine }}</p><sc-if value="{{ tag }}" hint-placeholder-val="{{ false }}"><p class="c-tag">{{ tag }}</p></sc-if></div>
+<dl aria-live="polite"><div><dt>Beds</dt><dd>{{ fig.beds }}<small>{{ fig.addBeds }}</small></dd></div><div><dt>Baths</dt><dd>{{ fig.baths }}<small>{{ fig.addBaths }}</small></dd></div><div><dt>Sq ft</dt><dd>{{ fig.sqft }}<small>{{ fig.addSqft }}</small></dd></div><div class="c-cost"><dt>Est. build cost*</dt><dd>{{ range }}</dd></div></dl>
+</div>
+</section>
+<section class="c-pane" aria-label="Choices" ref="{{ paneRef }}" onScroll="{{ onScroll }}">
+<div class="c-steps" role="group" aria-label="Steps"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="6"><button type="button" class="{{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.go }}">{{ s.label }}</button></sc-for></div>
+<div class="c-in">
+<div class="c-sec" data-sec="plan">
+<p class="w-eyebrow">{{ collectionTitle }}</p>
+<h1 class="w-h">Design your {{ name }}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.65">{{ intro }}</p>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2"><h3>{{ g.title }}</h3><div class="c-g2"><sc-for list="{{ g.items }}" as="t" hint-placeholder-count="4"><button type="button" class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}"><img src="{{ t.thumb }}" alt=""><span class="c-grow"><strong>{{ t.name }}</strong>{{ t.rooms }}<br>{{ t.sqft }}</span></button></sc-for></div></sc-for>
+<a class="w-link" href="compare.html" style="align-self: flex-start">Compare floor plans side by side</a>
+</div>
+<sc-if value="{{ hasSize }}" hint-placeholder-val="{{ true }}"><div class="c-sec" data-sec="size">
+<h2>{{ sizeTitle }}</h2>
+<sc-if value="{{ hasSizes }}" hint-placeholder-val="{{ true }}"><div class="c-g2"><sc-for list="{{ sizes }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" disabled="{{ o.off }}" onClick="{{ o.pick }}"><span class="c-grow"><strong>{{ o.label }}</strong>{{ o.detail }}</span><sc-if value="{{ o.price }}" hint-placeholder-val="{{ false }}"><span class="{{ o.priceCls }}">{{ o.price }}</span></sc-if></button></sc-for></div></sc-if>
+<sc-if value="{{ hasLayouts }}" hint-placeholder-val="{{ false }}"><h3>Layout</h3><div class="c-g2"><sc-for list="{{ layouts }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" disabled="{{ o.off }}" onClick="{{ o.pick }}"><span class="c-grow"><strong>{{ o.label }}</strong>{{ o.detail }}</span><sc-if value="{{ o.price }}" hint-placeholder-val="{{ false }}"><span class="{{ o.priceCls }}">{{ o.price }}</span></sc-if></button></sc-for></div></sc-if>
+</div></sc-if>
+<div class="c-sec" data-sec="ext">
+<h2>Exterior</h2>
+<div class="c-g2 keep"><sc-for list="{{ looks }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}"><img src="{{ o.photo }}" alt=""><span>{{ o.label }}</span></button></sc-for></div>
+<button type="button" class="{{ brick.cls }}" aria-pressed="{{ brick.on }}" disabled="{{ brick.off }}" onClick="{{ brick.pick }}"><span class="{{ brick.sw }}" aria-hidden="true"></span><span class="c-grow"><strong>{{ brick.label }}</strong>{{ brick.detail }}</span><sc-if value="{{ brick.price }}" hint-placeholder-val="{{ false }}"><span class="{{ brick.priceCls }}">{{ brick.price }}</span></sc-if></button>
+</div>
+<div class="c-sec" data-sec="int">
+<h2>Interior finishes</h2>
+<div class="c-seg" role="group" aria-label="Finish series"><sc-for list="{{ series }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div>
+<sc-if value="{{ seriesNote }}" hint-placeholder-val="{{ false }}"><p class="w-meta">{{ seriesNote }}</p></sc-if>
+<h3>Cabinets</h3>
+<div class="c-swatches"><sc-for list="{{ cabinets }}" as="o" hint-placeholder-count="3"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}"><img src="{{ o.photo }}" alt=""><span>{{ o.label }}</span></button></sc-for></div>
+<h3>Quartz countertops</h3>
+<div class="c-swatches"><sc-for list="{{ counters }}" as="o" hint-placeholder-count="3"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}"><img src="{{ o.photo }}" alt=""><span>{{ o.label }}</span></button></sc-for></div>
+<button type="button" class="{{ island.cls }}" aria-pressed="{{ island.on }}" disabled="{{ island.off }}" onClick="{{ island.pick }}"><span class="{{ island.sw }}" aria-hidden="true"></span><span class="c-grow"><strong>{{ island.label }}</strong>{{ island.detail }}</span><sc-if value="{{ island.price }}" hint-placeholder-val="{{ false }}"><span class="{{ island.priceCls }}">{{ island.price }}</span></sc-if></button>
+</div>
+<div class="c-sec" data-sec="add">
+<h2>Add space</h2>
+<h3>Bolt-ons, pick any</h3>
+<div class="c-stack"><sc-for list="{{ bolts }}" as="o" hint-placeholder-count="3"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" disabled="{{ o.off }}" onClick="{{ o.pick }}"><span class="{{ o.box }}" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="#ffffff" stroke-width="2.5"><path d="M1 6.5l4 4L13 1.5"></path></svg></span><span class="c-grow"><strong>{{ o.label }}</strong>{{ o.detail }}</span><sc-if value="{{ o.price }}" hint-placeholder-val="{{ false }}"><span class="{{ o.priceCls }}">{{ o.price }}</span></sc-if></button></sc-for></div>
+<sc-if value="{{ hasExtras }}" hint-placeholder-val="{{ true }}"><h3>{{ extrasTitle }}</h3><div class="c-stack"><sc-for list="{{ extras }}" as="o" hint-placeholder-count="1"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" disabled="{{ o.off }}" onClick="{{ o.pick }}"><span class="{{ o.box }}" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="#ffffff" stroke-width="2.5"><path d="M1 6.5l4 4L13 1.5"></path></svg></span><span class="c-grow"><strong>{{ o.label }}</strong>{{ o.detail }}</span><sc-if value="{{ o.price }}" hint-placeholder-val="{{ false }}"><span class="{{ o.priceCls }}">{{ o.price }}</span></sc-if></button></sc-for></div></sc-if>
+</div>
+<div class="c-sec" data-sec="est">
+<h2>Your estimate</h2>
+<dl class="c-rows"><sc-for list="{{ lines }}" as="l" hint-placeholder-count="3"><div><dt>{{ l.label }}</dt><dd class="{{ l.cls }}">{{ l.value }}</dd></div></sc-for></dl>
+<div class="c-total"><p class="w-eyebrow">Estimated build cost*</p><p class="w-h">{{ range }}</p><p class="w-meta">{{ pending }}</p></div>
+<p class="w-meta">*Hard costs. Varies by lot conditions and selections. Includes the standard selections package and a 7-year systems and 10-year structural warranty.</p>
+<a class="w-btn w-btn--gold" href="{{ quoteHref }}">Continue to a quote</a>
+<div class="c-end"><button type="button" class="w-link" onClick="{{ save }}">{{ saveLabel }}</button><button type="button" class="w-link" onClick="{{ reset }}">Start over</button><a class="w-link" href="https://tbfw2026.github.io/FadingWest/contact-sales.html">Talk to our team</a></div>
+</div>
+</div>
+</section>
+</div>
+<div class="c-foot"><div><p>Est. build cost*</p><p class="w-h">{{ from }}</p></div><button type="button" class="w-btn" onClick="{{ next }}">{{ nextLabel }}</button></div>
+</div>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/configure.js"></script>
+<script>
+DCLite.mount(Configure, document.getElementById('page'), document.getElementById('app'));
+</script>
+</body>
+</html>

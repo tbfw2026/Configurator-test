@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design your home | Fading West</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;700;800&amp;family=Montserrat:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fw-site.css">
+<link rel="stylesheet" href="css/configurator.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div id="top" class="w-root">
+<section style="position: relative; min-height: clamp(400px, 34vw, 500px); display: flex; flex-direction: column; background: #161d30">
+<img src="assets/8a3e030b33e4ff445c7cd175f9adc7a8.jpg" alt="A single-story Cypress home with wood and stone siding, a covered porch and a flagstone path, set against the Colorado mountains" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block">
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: {{ heroScrim }}"></div>
+<header style="position: relative; height: 104px; box-sizing: border-box; padding: 0 clamp(20px, 3.9%, 56px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.2)">
+<div style="justify-self: start; display: flex; align-items: center">
+<nav aria-label="Primary"><ul class="fw-navlist">
+<li class="fw-has-dd" onMouseEnter="{{ ddAboutOpen }}" onMouseLeave="{{ ddClose }}"><button type="button" class="fw-navitem" aria-haspopup="true" aria-expanded="{{ ddAboutExpanded }}" onClick="{{ ddAboutToggle }}" style="font-size: 10px">About</button><sc-if value="{{ ddAboutShown }}" hint-placeholder-val="{{ false }}"><div class="fw-ddwrap"><div class="fw-ddbg" aria-hidden="true" style="background: #202a44; mix-blend-mode: multiply; opacity: 0.25"></div><ul class="fw-dd"><li><a href="https://tbfw2026.github.io/FadingWest/our-story.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Our Story</a></li><li><a href="https://tbfw2026.github.io/FadingWest/our-team.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Our Team</a></li><li><a href="https://tbfw2026.github.io/FadingWest/warranty.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Our Warranty</a></li><li><a href="https://tbfw2026.github.io/FadingWest/faqs.html" style="font-size: 10px; line-height: 16px; font-weight: 700">FAQs</a></li><li><a href="https://tbfw2026.github.io/FadingWest/financing.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Financing</a></li></ul></div></sc-if></li>
+<li class="fw-has-dd" onMouseEnter="{{ ddServeOpen }}" onMouseLeave="{{ ddClose }}"><button type="button" class="fw-navitem" aria-haspopup="true" aria-expanded="{{ ddServeExpanded }}" onClick="{{ ddServeToggle }}" style="font-size: 10px">Who We Serve</button><sc-if value="{{ ddServeShown }}" hint-placeholder-val="{{ false }}"><div class="fw-ddwrap"><div class="fw-ddbg" aria-hidden="true" style="background: #202a44; mix-blend-mode: multiply; opacity: 0.25"></div><ul class="fw-dd"><li><a href="https://tbfw2026.github.io/FadingWest/municipalities-nonprofits.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Municipalities &amp; Nonprofits</a></li><li><a href="https://tbfw2026.github.io/FadingWest/developers.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Developers</a></li><li><a href="https://tbfw2026.github.io/FadingWest/builders-dealers.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Builders &amp; Dealers</a></li><li><a href="https://tbfw2026.github.io/FadingWest/homeowners.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Homeowners</a></li></ul></div></sc-if></li>
+<li class="fw-has-dd" onMouseEnter="{{ ddCollectionsOpen }}" onMouseLeave="{{ ddClose }}"><a class="fw-navitem" href="index.html" aria-haspopup="true" aria-expanded="{{ ddCollectionsExpanded }}" onFocus="{{ ddCollectionsOpen }}" style="font-size: 10px">Home Collections</a><sc-if value="{{ ddCollectionsShown }}" hint-placeholder-val="{{ false }}"><div class="fw-ddwrap"><div class="fw-ddbg" aria-hidden="true" style="background: #202a44; mix-blend-mode: multiply; opacity: 0.25"></div><ul class="fw-dd"><li><a href="cypress-collection.html" style="font-size: 10px; line-height: 16px; font-weight: 700">The Cypress Collection</a></li><li><a href="aspen-collection.html" style="font-size: 10px; line-height: 16px; font-weight: 700">The Aspen Collection</a></li><li><a href="redwood-collection.html" style="font-size: 10px; line-height: 16px; font-weight: 700">The Redwood Collection</a></li><li><a href="index.html" aria-current="page" style="font-size: 10px; line-height: 16px; font-weight: 700">Design Your Home</a></li><li><a href="floor-plans.html" style="font-size: 10px; line-height: 16px; font-weight: 700">All Floor Plans</a></li><li><a href="compare.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Compare Floor Plans</a></li></ul></div></sc-if></li>
+<li><a class="fw-navitem" href="https://tbfw2026.github.io/FadingWest/portfolio.html" onFocus="{{ ddClose }}" style="font-size: 10px">Portfolio</a></li>
+</ul></nav>
+</div>
+<a href="index.html" aria-label="Fading West home" onMouseLeave="{{ logoLeave }}" onFocus="{{ logoEnter }}" onBlur="{{ logoLeave }}" style="position: relative; display: block; line-height: 0"><svg viewBox="0 0 990.9 254.5" width="179" height="46" fill="#ffffff" aria-hidden="true" style="display: block; width: clamp(132px, 12.43vw, 179px); height: auto; aspect-ratio: 990.9 / 254.5; overflow: visible"><g style="opacity: {{ logoWordOpacity }}; transform: {{ logoWordTransform }}; transition: opacity 2.4s cubic-bezier(0.4, 0, 0.2, 1), transform 2.8s cubic-bezier(0.4, 0, 0.2, 1)"><path d="M506.93 213.07L484.92 142.68L456.52 142.68L433.42 212.450L411.42 142.68L379.57 142.68L415 251.94L448.09 251.94L469.94 185.45L490.85 251.94L523.94 251.94L559.37 142.68L529.87 142.68L506.93 213.07"></path><path d="M601.04 208.08L649.58 208.08L649.58 184.98L601.04 184.98L601.04 166.56L656.14 166.56L656.14 142.68L570.45 142.68L570.45 251.94L658.16 251.94L658.16 228.06L601.04 228.06L601.04 208.08"></path><path d="M743.51 191.53C738.05 189.490 731.15 187.6 722.83 185.82C715.44 184.26 710.08 182.76 706.75 181.3C703.43 179.84 701.76 177.66 701.76 174.750C701.76 171.84 703.17 169.46 705.970 167.65C708.79 165.83 713.26 164.92 719.4 164.92C729.18 164.92 739.27 167.72 749.68 173.34L759.2 150.4C753.89 147.28 747.75 144.91 740.78 143.3C733.81 141.690 726.73 140.87 719.56 140.87C709.05 140.87 700.17 142.44 692.94 145.56C685.71 148.68 680.27 152.93 676.63 158.27C672.99 163.63 671.17 169.65 671.17 176.31C671.17 183.9 673.15 189.94 677.1 194.41C681.05 198.88 685.79 202.13 691.3 204.16C696.82 206.2 703.69 208.09 711.9 209.87C719.4 211.53 724.83 213.12 728.22 214.62C731.6 216.13 733.29 218.45 733.29 221.57C733.29 227.5 727.36 230.47 715.5 230.47C709.26 230.47 702.91 229.48 696.45 227.5C690 225.53 684.33 222.92 679.45 219.7L669.3 242.48C674.5 246.13 681.26 249.04 689.59 251.22C697.91 253.41 706.49 254.5 715.34 254.5C725.74 254.5 734.59 252.91 741.87 249.74C749.16 246.56 754.62 242.33 758.26 237.02C761.9 231.71 763.73 225.78 763.73 219.23C763.73 211.63 761.72 205.63 757.71 201.2C753.7 196.78 748.97 193.56 743.51 191.53"></path><path d="M772 167.2L805.56 167.2L805.56 251.94L836.46 251.94L836.46 167.2L869.86 167.2L869.86 142.68L772 142.68L772 167.2"></path><path d="M410.48 73.98L458.7 73.98L458.7 50.11L410.48 50.11L410.48 26.06L465.26 26.06L465.26 2.19L379.58 2.19L379.58 111.44L410.48 111.44L410.48 73.98"></path><path d="M521.91 32.46L535.95 67.43L507.86 67.43L521.91 32.46M490.22 111.44L498.81 90.22L545 90.22L553.59 111.44L585.74 111.44L537.36 2.19L506.93 2.19L458.7 111.44L490.22 111.44"></path><path d="M626.63 86.77L626.63 26.85L646.14 26.85C655.51 26.85 663.02 29.51 668.7 34.81C674.36 40.11 677.2 47.45 677.2 56.81C677.2 66.17 674.36 73.52 668.7 78.82C663.02 84.13 655.51 86.77 646.14 86.77L626.63 86.77M679.23 104.73C688.49 100.25 695.67 93.91 700.77 85.68C705.87 77.47 708.42 67.85 708.42 56.81C708.42 45.79 705.87 36.16 700.77 27.940C695.67 19.73 688.49 13.37 679.23 8.9C669.97 4.43 659.36 2.19 647.39 2.19L595.73 2.19L595.73 111.44L647.39 111.44C659.36 111.44 669.97 109.21 679.23 104.73"></path><path d="M752.01 2.19L721.11 2.19L721.11 111.44L752.01 111.44L752.01 2.19"></path><path d="M840.3 60.41L792.08 2.19L766.64 2.19L766.64 111.44L796.92 111.44L796.92 53.23L845.14 111.44L870.58 111.44L870.58 2.19L840.3 2.19L840.3 60.41"></path><path d="M941.4 70.29L961.1 70.29L961.1 84.44C955.89 86.84 950.33 88.03 944.4 88.03C938.36 88.03 933.01 86.7 928.33 84.04C923.64 81.4 920 77.71 917.4 72.97C914.79 68.23 913.5 62.85 913.5 56.81C913.5 47.35 916.35 39.78 922.08 34.1C927.8 28.44 935.34 25.61 944.71 25.61C955.01 25.61 963.85 29.66 971.24 37.77L990.9 19.98C985.49 13.53 978.74 8.59 970.62 5.16C962.5 1.73 953.35 0 943.15 0C931.49 0 921.04 2.43 911.78 7.26C902.52 12.1 895.28 18.84 890.08 27.47C884.88 36.11 882.28 45.89 882.28 56.81C882.28 67.74 884.88 77.52 890.08 86.15C895.28 94.79 902.47 101.54 911.62 106.37C920.77 111.21 931.08 113.63 942.53 113.63C950.64 113.630 958.76 112.43 966.87 110.03C974.99 107.64 982.17 104.21 988.41 99.73L988.41 70.29L988.41 54.48L988.41 47.01L941.4 47.01L941.4 70.29"></path></g><g style="transform: {{ logoIconTransform }}; transition: transform 2.8s cubic-bezier(0.45, 0, 0.2, 1)"><path d="M142.03 199.47L89.17 252.33L240.11 252.33L187.25 199.47L142.03 199.47"></path><path d="M97.45 157.67L2.81 252.33L68.88 252.33L130.51 190.73L97.45 157.67"></path><path d="M213.73 107.49L341.08 234.85L341.08 2.06L0 2.06L0 234.83L97.46 137.37L140.64 180.56L213.73 107.49"></path><path d="M213.73 127.79L156.37 185.14L193.18 185.14L260.39 252.33L338.26 252.33L213.73 127.79"></path></g></svg><span aria-hidden="true" onMouseEnter="{{ logoEnter }}" style="position: absolute; left: {{ logoIconLeft }}; top: 0; width: 35%; height: 100%"></span></a>
+<div style="justify-self: end; display: flex; align-items: center; gap: clamp(12px, 3.6vw - 16px, 36px)">
+<nav aria-label="More"><ul class="fw-navlist">
+<li class="fw-has-dd" onMouseEnter="{{ ddNewsOpen }}" onMouseLeave="{{ ddClose }}"><button type="button" class="fw-navitem" aria-haspopup="true" aria-expanded="{{ ddNewsExpanded }}" onClick="{{ ddNewsToggle }}" style="font-size: 10px">In the News</button><sc-if value="{{ ddNewsShown }}" hint-placeholder-val="{{ false }}"><div class="fw-ddwrap"><div class="fw-ddbg" aria-hidden="true" style="background: #202a44; mix-blend-mode: multiply; opacity: 0.25"></div><ul class="fw-dd"><li><a href="https://tbfw2026.github.io/FadingWest/press.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Press</a></li><li><a href="https://tbfw2026.github.io/FadingWest/blog.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Blog</a></li><li><a href="https://tbfw2026.github.io/FadingWest/offsite-construction-summit.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Offsite Construction Summit</a></li><li><a href="https://tbfw2026.github.io/FadingWest/precision-contractors-partnership.html" style="font-size: 10px; line-height: 16px; font-weight: 700">Precision Contractor Partnership</a></li></ul></div></sc-if></li>
+<li><a class="fw-navitem" href="https://tbfw2026.github.io/FadingWest/for-sale.html" style="font-size: 10px">For Sale</a></li>
+<li><a class="fw-navitem" href="https://tbfw2026.github.io/FadingWest/careers.html" style="font-size: 10px">Careers</a></li>
+</ul></nav>
+<a class="fw-contact" href="https://tbfw2026.github.io/FadingWest/contact.html" style="font-size: 10px">CONTACT US</a>
+</div>
+</header>
+<div style="position: relative; flex-grow: 1; padding: clamp(40px, 4.4vw, 64px) 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; letter-spacing: 0.4em; color: #f1b434; text-transform: uppercase">Home Collections</p>
+<h1 style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: Saira, Impact, 'Arial Narrow', sans-serif; font-size: clamp(36px, 5vw, 72px); line-height: 0.88; color: #ffffff; text-transform: uppercase"><span style="font-weight: 800">Design</span><span style="font-weight: 400">your home</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #ffffff; text-wrap: balance">Pick a collection and a floor plan, then choose the size, exterior, finishes and added space.</p>
+</div>
+</section>
+<main>
+<div class="n-wrap">
+<div class="n-side">
+<p class="w-eyebrow" style="padding: 0 18px 8px">Collections</p>
+<div class="n-cols" role="group" aria-label="Collections">
+<sc-for list="{{ cols }}" as="c" hint-placeholder-count="3"><button type="button" class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span><strong>{{ c.name }}</strong>{{ c.detail }}</span><svg width="8" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg></button></sc-for>
+</div>
+<div class="n-links"><a class="w-link" href="floor-plans.html">All 21 floor plans</a><a class="w-link" href="compare.html">Compare floor plans</a><a class="w-link" href="https://www.fadingwest.com/catalogdownload">Download the free catalog</a></div>
+</div>
+<div class="n-panel">
+<div class="n-top">
+<div style="display: flex; flex-direction: column; gap: 6px"><p class="w-eyebrow">{{ tag }}</p><h2 class="w-h" style="font-size: clamp(30px, 2.8vw, 40px)">{{ title }}</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="w-btn w-btn--ghost" href="{{ pageHref }}">Collection overview</a><a class="w-btn w-btn--gold" href="{{ designHref }}">Design yours</a></div>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2"><h3>{{ g.title }}</h3>
+<div class="n-tiles"><sc-for list="{{ g.items }}" as="t" hint-placeholder-count="5"><a class="n-t" href="{{ t.href }}"><img src="{{ t.thumb }}" alt=""><strong>{{ t.name }}</strong><span>{{ t.rooms }}</span><span>{{ t.sqft }}</span><b>{{ t.from }}</b></a></sc-for></div></sc-for>
+<p class="w-meta">Prices are the low end of the estimated build cost (hard costs). They vary by lot conditions and selections.</p>
+</div>
+</div>
+</main>
+<footer style="background: #161d30; padding: clamp(64px, 6.11vw, 88px) 0 40px">
+<div style="box-sizing: border-box; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px, 8.333%, 120px); display: flex; flex-direction: column; gap: clamp(40px, 4.44vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px clamp(40px, 4.44vw, 64px)">
+<div style="flex: 0 0 auto">
+<img src="assets/ec9ca1004370ee4f99967ed9f83e960c.svg" alt="Fading West" style="height: 56px; width: auto; display: block">
+<p style="margin: 24px 0 16px; font-family: Montserrat, Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.23; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 2.6px; font-style: normal">We build community.</p>
+<address style="font-style: normal; font-size: 14px; line-height: 1.75; color: #d9d9d6">1950 McCormick Place<br>Buena Vista, CO 81211<br><a href="tel:7193168600" style="color: #ffffff">719-316-8600</a><br><a href="mailto:admin@fadingwest.com" style="color: #ffffff">admin@fadingwest.com</a></address>
+</div>
+<div style="flex: 1 1 760px; max-width: 920px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 28px">
+<nav aria-label="About" style="flex: 0 1 auto">
+<p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.2em; color: #f1b434; text-transform: uppercase">About</p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li><a href="https://tbfw2026.github.io/FadingWest/our-story.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Our Story</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/our-team.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Our Team</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/warranty.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Our Warranty</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/faqs.html" style="color: #ffffff; font-size: 14px; line-height: 20px">FAQs</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/financing.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Financing</a></li>
+</ul>
+</nav>
+<nav aria-label="Who We Serve" style="flex: 0 1 auto">
+<p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.2em; color: #f1b434; text-transform: uppercase">Who We Serve</p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li><a href="https://tbfw2026.github.io/FadingWest/municipalities-nonprofits.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Municipalities &amp; Nonprofits</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/developers.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Developers</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/builders-dealers.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Builders &amp; Dealers</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/homeowners.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Homeowners</a></li>
+</ul>
+</nav>
+<nav aria-label="Home Collections" style="flex: 0 1 auto">
+<p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.2em; color: #f1b434; text-transform: uppercase"><a href="index.html" aria-current="page" style="color: #f1b434">Home Collections</a></p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li><a href="cypress-collection.html" style="color: #ffffff; font-size: 14px; line-height: 20px">The Cypress Collection</a></li>
+<li><a href="aspen-collection.html" style="color: #ffffff; font-size: 14px; line-height: 20px">The Aspen Collection</a></li>
+<li><a href="redwood-collection.html" style="color: #ffffff; font-size: 14px; line-height: 20px">The Redwood Collection</a></li>
+<li><a href="index.html" aria-current="page" style="color: #ffffff; font-size: 14px; line-height: 20px">Design Your Home</a></li>
+<li><a href="floor-plans.html" style="color: #ffffff; font-size: 14px; line-height: 20px">All Floor Plans</a></li>
+<li><a href="compare.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Compare Floor Plans</a></li>
+</ul>
+</nav>
+<nav aria-label="In the News" style="flex: 0 1 auto">
+<p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.2em; color: #f1b434; text-transform: uppercase">In the News</p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li><a href="https://tbfw2026.github.io/FadingWest/press.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Press</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/blog.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Blog</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/offsite-construction-summit.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Offsite Construction Summit</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/precision-contractors-partnership.html" style="color: #ffffff; font-size: 14px; line-height: 20px">Precision Contractor Partnership</a></li>
+</ul>
+</nav>
+<nav aria-label="More" style="flex: 0 1 auto">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<li><a href="https://tbfw2026.github.io/FadingWest/portfolio.html" style="display: inline-block; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.2em; color: #f1b434; text-transform: uppercase">Portfolio</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/for-sale.html" style="display: inline-block; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.2em; color: #f1b434; text-transform: uppercase">For Sale</a></li>
+<li><a href="https://tbfw2026.github.io/FadingWest/careers.html" style="display: inline-block; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.2em; color: #f1b434; text-transform: uppercase">Careers</a></li>
+</ul>
+</nav>
+</div>
+</div>
+<div style="padding-top: 24px; border-top: 1px solid #636a7c; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px">
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #bcbfc7">© 2026 Fading West Development. All rights reserved.</p>
+<ul style="margin: 0 -12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px">
+<li><a href="https://www.linkedin.com/company/fading-west/" aria-label="Fading West on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #ffffff"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display: block"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"></path></svg></a></li>
+<li><a href="https://www.facebook.com/fadingwestdevelopment/" aria-label="Fading West on Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #ffffff"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display: block"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path></svg></a></li>
+<li><a href="https://www.instagram.com/fadingwestdevelopment/" aria-label="Fading West on Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #ffffff"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display: block"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path></svg></a></li>
+</ul>
+</div>
+</div>
+</footer>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/site-page.js"></script>
+<script>
+class Component extends SitePage {
+  renderVals() {
+    const q = /[?&]collection=([a-z]+)/.exec(location.search);
+    const names = Object.keys(FW.collections);
+    const cur = this.state.collection || names.find((n) => q && n.toLowerCase() === q[1]) || 'Cypress';
+    const c = FW.collections[cur], homes = FW.inCollection(cur);
+    const tile = (m) => ({
+      name: m.name, thumb: FW.img(m.thumb), href: 'design.html?home=' + FW.slug(m.name),
+      rooms: m.beds + ' bed, ' + m.baths + ' bath', sqft: FW.sqftText(m), from: 'From ' + FW.usd(m.price[0])
+    });
+    return {
+      ...this.siteVals(),
+      cols: names.map((n) => ({
+        name: n, detail: FW.collections[n].tag + '. ' + FW.inCollection(n).length + ' floor plans',
+        cls: 'n-c' + (n === cur ? ' is-on' : ''), on: n === cur ? 'true' : 'false', pick: () => this.setState({ collection: n })
+      })),
+      tag: c.tag, title: 'The ' + cur + ' Collection', pageHref: c.page, designHref: 'design.html?collection=' + cur.toLowerCase(),
+      groups: [['Two story', 2], ['Single story', 1]].map(([title, n]) => ({ title, items: homes.filter((m) => m.stories === n).map(tile) })).filter((g) => g.items.length)
+    };
+  }
+}
+DCLite.mount(Component, document.getElementById('page'), document.getElementById('app'));
+</script>
+<script src="js/fw-menu.js"></script>
+</body>
+</html>
