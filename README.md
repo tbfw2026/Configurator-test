@@ -48,6 +48,10 @@ Light on purpose, after samara.com: bold page titles and the main site's all-cap
 - `js/dc-lite.js`, `js/fw-menu.js`, `css/fw-site.css`: unchanged copies from the main site.
 - `assets/`: photos and drawings from the main site, plus eight finish samples (`finish-*.jpg`) and a navy logo.
 
+## When you change a style or script file
+
+Browsers keep their own copy of `css/` and `js/` files for about 10 minutes. Each page asks for them with a version at the end, like `css/configurator.css?v=1a2b3c4d`. Change that version in every page that uses the file, and visitors get the new one right away. Without it, a new page can show up in an old style.
+
 ## Run it locally
 
 ```
