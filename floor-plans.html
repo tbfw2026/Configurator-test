@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Find your floor plan | Fading West</title>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@700;800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fw-site.css?v=3d5431e3">
-<link rel="stylesheet" href="css/configurator.css?v=87eca806">
+<link rel="stylesheet" href="css/configurator.css?v=9af3e224">
 </head>
 <body>
 <div id="app"></div>
@@ -35,7 +35,7 @@
 </header>
 </div>
 <main class="w-main">
-<div style="display: flex; flex-direction: column; gap: 12px"><h1 class="w-h" style="font-size: clamp(34px, 3.6vw, 50px)">Find your floor plan</h1><p class="w-lead" style="max-width: 640px">21 floor plans in three collections, from 608 to 3,008 square feet. Explore any home, or open it and make it yours.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><h1 class="w-h" style="font-size: clamp(31px, 3.2vw, 44px)">Find your floor plan</h1><p class="w-lead" style="max-width: 640px">21 floor plans in three collections, from 608 to 3,008 square feet. Explore any home, or open it and make it yours.</p></div>
 <div class="k-tabs" role="group" aria-label="Collection"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
 <div class="k-wrap">
 <form class="{{ formCls }}" aria-label="Filters" onSubmit="{{ stop }}">

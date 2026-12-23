@@ -39,7 +39,7 @@ The address of `design.html` always holds the current design, so a copied link r
 
 ## The look
 
-Light on purpose, after samara.com: bold page titles and the main site's all-caps red eyebrows, with regular weights and sentence case everywhere else, soft corners, pale fills instead of outlines, and nothing dark over photos. Navy, gold, Saira and Montserrat stay. The rules are at the top of section 2 in `css/configurator.css`. The three collection page copies keep the main site's look.
+Set in the Fading West design system: ExtraBold all-caps Saira headlines, red all-caps eyebrows, square corners, navy and gold. Kept light with white space, regular Montserrat text, pale fills instead of outlines, white headers and nothing dark over photos. The rules are at the top of section 2 in `css/configurator.css`.
 
 ## Folders
 
