@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Design your home | Fading West</title>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;700;800&amp;family=Montserrat:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fw-site.css">
 <link rel="stylesheet" href="css/configurator.css">
 </head>
@@ -13,9 +13,7 @@
 <div id="app"></div>
 <template id="page">
 <div id="top" class="w-root">
-<section style="position: relative; min-height: clamp(400px, 34vw, 500px); display: flex; flex-direction: column; background: #161d30">
-<img src="assets/8a3e030b33e4ff445c7cd175f9adc7a8.jpg" alt="A single-story Cypress home with wood and stone siding, a covered porch and a flagstone path, set against the Colorado mountains" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block">
-<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: {{ heroScrim }}"></div>
+<div class="w-solid">
 <header style="position: relative; height: 104px; box-sizing: border-box; padding: 0 clamp(20px, 3.9%, 56px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.2)">
 <div style="justify-self: start; display: flex; align-items: center">
 <nav aria-label="Primary"><ul class="fw-navlist">
@@ -35,31 +33,22 @@
 <a class="fw-contact" href="https://tbfw2026.github.io/FadingWest/contact.html" style="font-size: 10px">CONTACT US</a>
 </div>
 </header>
-<div style="position: relative; flex-grow: 1; padding: clamp(40px, 4.4vw, 64px) 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px">
-<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; letter-spacing: 0.4em; color: #f1b434; text-transform: uppercase">Home Collections</p>
-<h1 style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: Saira, Impact, 'Arial Narrow', sans-serif; font-size: clamp(36px, 5vw, 72px); line-height: 0.88; color: #ffffff; text-transform: uppercase"><span style="font-weight: 800">Design</span><span style="font-weight: 400">your home</span></h1>
-<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #ffffff; text-wrap: balance">Pick a collection and a floor plan, then choose the size, exterior, finishes and added space.</p>
 </div>
-</section>
-<main>
-<div class="n-wrap">
-<div class="n-side">
-<p class="w-eyebrow" style="padding: 0 18px 8px">Collections</p>
+<main class="w-main">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px"><p class="w-eyebrow">Home Collections</p><h1 class="w-h" style="font-size: clamp(38px, 4.6vw, 64px)">Design your home</h1><p class="w-lead" style="max-width: 540px; text-wrap: balance">Pick a collection and a floor plan, then choose the size, exterior, finishes and added space.</p></div>
 <div class="n-cols" role="group" aria-label="Collections">
-<sc-for list="{{ cols }}" as="c" hint-placeholder-count="3"><button type="button" class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span><strong>{{ c.name }}</strong>{{ c.detail }}</span><svg width="8" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg></button></sc-for>
-</div>
-<div class="n-links"><a class="w-link" href="floor-plans.html">All 21 floor plans</a><a class="w-link" href="compare.html">Compare floor plans</a><a class="w-link" href="https://www.fadingwest.com/catalogdownload">Download the free catalog</a></div>
+<sc-for list="{{ cols }}" as="c" hint-placeholder-count="3"><button type="button" class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><img src="{{ c.photo }}" alt="" style="object-position: {{ c.pos }}"><span><strong>{{ c.name }}</strong>{{ c.detail }}</span></button></sc-for>
 </div>
 <div class="n-panel">
 <div class="n-top">
-<div style="display: flex; flex-direction: column; gap: 6px"><p class="w-eyebrow">{{ tag }}</p><h2 class="w-h" style="font-size: clamp(30px, 2.8vw, 40px)">{{ title }}</h2></div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="w-btn w-btn--ghost" href="{{ pageHref }}">Collection overview</a><a class="w-btn w-btn--gold" href="{{ designHref }}">Design yours</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><p class="w-eyebrow">{{ tag }}</p><h2 class="w-h" style="font-size: clamp(27px, 2.6vw, 36px)">{{ title }}</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="w-btn w-btn--ghost" href="{{ pageHref }}">Collection overview</a><a class="w-btn w-btn--gold" href="{{ designHref }}">Design yours</a></div>
 </div>
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2"><h3>{{ g.title }}</h3>
 <div class="n-tiles"><sc-for list="{{ g.items }}" as="t" hint-placeholder-count="5"><a class="n-t" href="{{ t.href }}"><img src="{{ t.thumb }}" alt=""><strong>{{ t.name }}</strong><span>{{ t.rooms }}</span><span>{{ t.sqft }}</span><b>{{ t.from }}</b></a></sc-for></div></sc-for>
 <p class="w-meta">Prices are the low end of the estimated build cost (hard costs). They vary by lot conditions and selections.</p>
 </div>
-</div>
+<div class="n-links"><a class="w-link" href="floor-plans.html">All 21 floor plans</a><a class="w-link" href="compare.html">Compare floor plans</a><a class="w-link" href="https://www.fadingwest.com/catalogdownload">Download the free catalog</a></div>
 </main>
 <footer style="background: #161d30; padding: clamp(64px, 6.11vw, 88px) 0 40px">
 <div style="box-sizing: border-box; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px, 8.333%, 120px); display: flex; flex-direction: column; gap: clamp(40px, 4.44vw, 64px)">
@@ -147,7 +136,7 @@ class Component extends SitePage {
     return {
       ...this.siteVals(),
       cols: names.map((n) => ({
-        name: n, detail: FW.collections[n].tag + '. ' + FW.inCollection(n).length + ' floor plans',
+        name: n, photo: FW.img(FW.find(FW.collections[n].start).looks[0].photo), pos: FW.find(FW.collections[n].start).looks[0].pos, detail: FW.collections[n].tag + '. ' + FW.inCollection(n).length + ' floor plans',
         cls: 'n-c' + (n === cur ? ' is-on' : ''), on: n === cur ? 'true' : 'false', pick: () => this.setState({ collection: n })
       })),
       tag: c.tag, title: 'The ' + cur + ' Collection', pageHref: c.page, designHref: 'design.html?collection=' + cur.toLowerCase(),

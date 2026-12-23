@@ -17,7 +17,6 @@ class SitePage extends DCLogic {
       out['dd' + k + 'Toggle'] = function () { self.setState({ dd: dd === k ? '' : k }); };
     });
     out.ddClose = function () { self.setState({ dd: '' }); };
-    out.heroScrim = 'linear-gradient(180deg, rgba(22, 29, 48, 0.55) 0%, rgba(22, 29, 48, 0.55) 55%, rgba(22, 29, 48, 0.75) 100%)';
     return out;
   }
   componentDidMount() {
