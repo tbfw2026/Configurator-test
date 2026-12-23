@@ -35,13 +35,13 @@
 </header>
 </div>
 <main class="w-main">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px"><h1 class="w-h" style="font-size: clamp(38px, 4.6vw, 64px)">Design your home</h1><p class="w-lead" style="max-width: 540px; text-wrap: balance">Pick a collection and a floor plan, then choose the size, exterior, finishes and added space.</p></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px"><p class="w-eyebrow">Home Collections</p><h1 class="w-h" style="font-size: clamp(38px, 4.6vw, 64px)">Design your home</h1><p class="w-lead" style="max-width: 540px; text-wrap: balance">Pick a collection and a floor plan, then choose the size, exterior, finishes and added space.</p></div>
 <div class="n-cols" role="group" aria-label="Collections">
 <sc-for list="{{ cols }}" as="c" hint-placeholder-count="3"><button type="button" class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><img src="{{ c.photo }}" alt="" style="object-position: {{ c.pos }}"><span><strong>{{ c.name }}</strong>{{ c.detail }}</span></button></sc-for>
 </div>
 <div class="n-panel">
 <div class="n-top">
-<h2 class="w-h" style="font-size: clamp(27px, 2.6vw, 36px)">{{ title }}</h2>
+<div style="display: flex; flex-direction: column; gap: 10px"><p class="w-eyebrow">{{ tag }}</p><h2 class="w-h" style="font-size: clamp(27px, 2.6vw, 36px)">{{ title }}</h2></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="w-btn w-btn--ghost" href="{{ pageHref }}">Collection overview</a><a class="w-btn w-btn--gold" href="{{ designHref }}">Design yours</a></div>
 </div>
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2"><h3>{{ g.title }}</h3>
@@ -139,7 +139,7 @@ class Component extends SitePage {
         name: n, photo: FW.img(FW.find(FW.collections[n].start).looks[0].photo), pos: FW.find(FW.collections[n].start).looks[0].pos, detail: FW.collections[n].tag + '. ' + FW.inCollection(n).length + ' floor plans',
         cls: 'n-c' + (n === cur ? ' is-on' : ''), on: n === cur ? 'true' : 'false', pick: () => this.setState({ collection: n })
       })),
-      title: 'The ' + cur + ' Collection', pageHref: c.page, designHref: 'design.html?collection=' + cur.toLowerCase(),
+      tag: c.tag, title: 'The ' + cur + ' Collection', pageHref: c.page, designHref: 'design.html?collection=' + cur.toLowerCase(),
       groups: [['Two story', 2], ['Single story', 1]].map(([title, n]) => ({ title, items: homes.filter((m) => m.stories === n).map(tile) })).filter((g) => g.items.length)
     };
   }

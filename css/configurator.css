@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #af27
 #app:has(.w-solid)~.fw-menubtn:hover{color:#af272f}
 
 /* 2. Text, links and buttons
-   The look: bold page titles, regular weights for everything else, sentence case, soft corners, pale fills instead of outlines, nothing dark over photos.
+   The look: bold page titles, site-style all-caps red eyebrows, regular weights and sentence case for everything else, soft corners, pale fills instead of outlines, nothing dark over photos.
    Navy #202a44 for titles, #5f6470 for supporting text, #f6f6f4 for fills, gold for the one main button on a page. */
 .w-root{font-family:Montserrat,Arial,Helvetica,sans-serif;color:#5f6470;background:#ffffff}
 .w-root *,.w-root *::before,.w-root *::after{box-sizing:border-box}
@@ -53,7 +53,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #af27
 .w-root strong,.w-root b{font-weight:500;color:#202a44}
 .w-h{margin:0;font-family:Saira,"Arial Narrow",Arial,sans-serif;font-weight:300;line-height:1.12;letter-spacing:-.01em;color:#202a44;text-wrap:balance}
 h1.w-h{font-weight:700;letter-spacing:-.015em}
-.w-eyebrow{margin:0;font-size:14px;line-height:20px;color:#5f6470}
+.w-eyebrow{margin:0;font-size:13px;line-height:16px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#af272f}
 .w-lead{margin:0;font-size:17px;line-height:1.6;text-wrap:pretty}
 .w-meta{margin:0;font-size:13px;line-height:1.6}
 .w-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border:0;border-radius:23px;background:#f1f1ee;color:#202a44;font:500 14px/18px Montserrat,Arial,Helvetica,sans-serif;text-align:center;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
@@ -69,8 +69,8 @@ h1.w-h{font-weight:700;letter-spacing:-.015em}
 /* A photo with its name set quietly underneath */
 .w-pic{display:block}
 .w-pic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
-.w-cap{margin:0;padding-top:14px;display:flex;flex-direction:column;gap:2px;font-weight:400}
-.w-cap span{font-size:13px;line-height:18px;color:#5f6470}
+.w-cap{margin:0;padding-top:14px;display:flex;flex-direction:column;gap:4px;font-weight:400}
+.w-cap span{font-size:11px;line-height:16px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#af272f}
 .w-cap strong{font:400 23px/1.2 Saira,"Arial Narrow",Arial,sans-serif;color:#202a44}
 
 /* 3. index.html: choose a collection, then a floor plan */
@@ -245,7 +245,7 @@ h1.w-h{font-weight:700;letter-spacing:-.015em}
 .c-rows div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #eeeeeb;font-size:14px;line-height:20px}
 .c-rows dd{flex:none;margin:0;color:#202a44;text-align:right}
 .c-rows dd.is-soon{color:#5f6470}
-.c-total{display:flex;flex-direction:column;gap:4px;padding-top:8px}
+.c-total{display:flex;flex-direction:column;gap:8px;padding-top:8px}
 .c-total .w-h{font-size:clamp(26px,2.3vw,32px);white-space:nowrap}
 .c-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}
 @media (max-width:1240px){.c-pane .c-g2{grid-template-columns:minmax(0,1fr)}.c-pane .c-g2.keep{grid-template-columns:repeat(2,minmax(0,1fr))}.c-bar>div{gap:16px}.c-figs dl{gap:10px 24px}}
@@ -304,7 +304,7 @@ h1.w-h{font-weight:700;letter-spacing:-.015em}
 .q-body{max-width:1344px;margin:0 auto;display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
 .q-sum,.q-ask{min-width:0;padding:16px clamp(20px,3.4vw,48px) 72px;display:flex;flex-direction:column;gap:22px}
 .q-sum .w-pic img{aspect-ratio:16/9;border-radius:18px}
-.q-sum .w-cap{padding-top:18px}.q-sum .w-cap .w-h{font-size:clamp(30px,2.6vw,38px)}
+.q-sum .w-cap{padding-top:20px;gap:8px}.q-sum .w-cap span{font-size:13px;letter-spacing:.2em}.q-sum .w-cap .w-h{font-size:clamp(30px,2.6vw,38px)}
 .q-rows{margin:0;display:flex;flex-direction:column}
 .q-rows div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:9px 0;border-bottom:1px solid #eeeeeb;font-size:14px;line-height:21px}
 .q-rows dt{flex:none}
